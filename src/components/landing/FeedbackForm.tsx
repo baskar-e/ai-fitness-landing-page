@@ -5,10 +5,28 @@ import { Suspense, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { normalizeUtmValue, type UtmParams } from "@/lib/utm";
+import Link from "next/link";
 
-const goals = ["Lose weight", "Build muscle", "Improve endurance", "General health", "Athletic performance"];
-const features = ["AI workout plans", "AI meal planning", "Calorie tracking", "AI pose correction", "Progress dashboard"];
-const payOptions = ["Yes, definitely", "Maybe — depends on price", "Only the free version", "Not sure yet"];
+const goals = [
+  "Lose weight",
+  "Build muscle",
+  "Improve endurance",
+  "General health",
+  "Athletic performance",
+];
+const features = [
+  "AI workout plans",
+  "AI meal planning",
+  "Calorie tracking",
+  "AI Coach",
+  "Progress dashboard",
+];
+const payOptions = [
+  "Yes, definitely",
+  "Maybe — depends on price",
+  "Only the free version",
+  "Not sure yet",
+];
 
 export function FeedbackForm() {
   return (
@@ -63,8 +81,8 @@ function FeedbackFormInner() {
       setDone(true);
       toast.success(
         result.alreadyJoined
-          ? result.message || "You have already joined the beta program."
-          : "Thanks! Your feedback is saved. Check your inbox."
+          ? result.message || "Your beta interest has already been recorded."
+          : "Thanks! Your beta feedback has been saved."
       );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -75,11 +93,17 @@ function FeedbackFormInner() {
 
   if (done) {
     return (
-      <div className="rounded-3xl bg-gradient-card border border-primary/40 p-10 text-center shadow-glow">
+      <div
+        role="status"
+        className="rounded-3xl bg-gradient-card border border-primary/40 p-5 text-center shadow-glow"
+      >
         <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
-        <h3 className="mt-4 text-2xl font-bold font-display">You are now a beta tester.</h3>
+        <h3 className="mt-4 text-2xl font-bold font-display">
+          Thanks for sharing your feedback.
+        </h3>
         <p className="mt-2 text-muted-foreground">
-          We will reach out via email when your beta invite is ready.
+          Your beta interest is recorded. We may contact you when invitations
+          are available; submitting this form does not activate app access.
         </p>
       </div>
     );
@@ -88,62 +112,98 @@ function FeedbackFormInner() {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl bg-gradient-card border border-border p-6 md:p-10 space-y-6"
+      className="rounded-3xl bg-gradient-card border border-border p-5 space-y-6"
     >
       <Field label="Email address">
         <input
+          aria-label="Email address for beta feedback"
+          name="email"
+          autoComplete="email"
           required
           type="email"
           value={form.email}
           onChange={(e) => update("email", e.target.value)}
           placeholder="you@email.com"
-          className="w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary"
+          className="w-full rounded-2xl bg-input border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary"
         />
       </Field>
 
       <Field label="What is your primary fitness goal?">
-        <ChipGroup options={goals} value={form.fitness_goal} onChange={(v) => update("fitness_goal", v)} />
+        <ChipGroup
+          options={goals}
+          value={form.fitness_goal}
+          onChange={(v) => update("fitness_goal", v)}
+        />
       </Field>
 
       <Field label="What is your biggest challenge in staying fit?">
         <textarea
+          aria-label="Your biggest fitness challenge"
+          name="biggest_challenge"
+          maxLength={1000}
           rows={3}
           value={form.biggest_challenge}
           onChange={(e) => update("biggest_challenge", e.target.value)}
           placeholder="e.g. consistency, not knowing what to eat, plateauing..."
-          className="w-full rounded-xl bg-input border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none"
+          className="w-full rounded-2xl bg-input border border-border px-4 py-3 text-sm focus:outline-none focus:border-primary resize-none"
         />
       </Field>
 
       <Field label="Which feature interests you most?">
-        <ChipGroup options={features} value={form.most_interesting_feature} onChange={(v) => update("most_interesting_feature", v)} />
+        <ChipGroup
+          options={features}
+          value={form.most_interesting_feature}
+          onChange={(v) => update("most_interesting_feature", v)}
+        />
       </Field>
 
       <Field label="Would you pay for an AI fitness coach?">
-        <ChipGroup options={payOptions} value={form.would_pay} onChange={(v) => update("would_pay", v)} />
+        <ChipGroup
+          options={payOptions}
+          value={form.would_pay}
+          onChange={(v) => update("would_pay", v)}
+        />
       </Field>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl bg-gradient-primary text-primary-foreground px-6 py-3.5 font-semibold shadow-glow hover:opacity-90 transition disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full rounded-4xl bg-gradient-primary text-primary-foreground px-6 py-3.5 font-semibold shadow-glow hover:opacity-90 transition disabled:opacity-60 flex items-center justify-center gap-2"
       >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Submit & Become a Beta Tester"}
+        {loading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : (
+          "Share beta feedback"
+        )}
       </button>
       <p className="mt-2 text-xs text-muted-foreground text-center">
-        By joining the waitlist, you agree to receive updates about FitAura.
-        You can unsubscribe at any time.
+        We use your response for beta research and your email for invitations
+        and product updates. Do not include private medical information. You can
+        unsubscribe from emails or request website-data deletion at
+        privacy@spiritarc.fit. Read the{" "}
+        <Link href="/privacy" className="underline underline-offset-4">
+          Privacy Policy
+        </Link>
+        .
       </p>
     </form>
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
-      <label className="text-sm font-medium text-foreground/90">{label}</label>
+    <fieldset>
+      <legend className="text-sm font-medium text-foreground/90">
+        {label}
+      </legend>
       <div className="mt-2">{children}</div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -164,9 +224,10 @@ function ChipGroup({
           <button
             key={o}
             type="button"
+            aria-pressed={selected}
             onClick={() => onChange(o)}
             className={
-              "rounded-full px-4 py-2 text-sm font-medium border transition " +
+              "rounded-4xl px-4 py-2 text-sm font-medium border transition " +
               (selected
                 ? "bg-gradient-primary text-primary-foreground border-transparent shadow-glow"
                 : "border-border text-muted-foreground hover:border-primary hover:text-foreground")

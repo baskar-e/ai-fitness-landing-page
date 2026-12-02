@@ -5,6 +5,7 @@ import { Suspense, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { normalizeUtmValue, type UtmParams } from "@/lib/utm";
+import Link from "next/link";
 
 export function WaitlistForm({ source = "waitlist" }: { source?: string }) {
   return (
@@ -51,7 +52,7 @@ function WaitlistFormInner({ source = "waitlist" }: { source?: string }) {
       toast.success(
         result.alreadyJoined
           ? result.message || "You have already joined the waitlist."
-          : "You are on the waitlist. Check your inbox."
+          : "Your waitlist interest has been saved."
       );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -62,30 +63,52 @@ function WaitlistFormInner({ source = "waitlist" }: { source?: string }) {
 
   if (done) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl glass px-5 py-4 text-sm">
-        <CheckCircle2 className="h-5 w-5 text-primary" />
-        <span>You are in. Watch your inbox for early access.</span>
+      <div
+        role="status"
+        className="flex items-center gap-3 rounded-3xl glass p-5 text-sm"
+      >
+        <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+        <span>
+          Your interest is saved. Invitations will be sent when available.
+        </span>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-2">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="you@email.com"
-        className="flex-1 rounded-xl bg-input border border-border px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
-      />
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded-xl bg-gradient-primary text-primary-foreground px-6 py-3 text-sm font-semibold shadow-glow hover:opacity-90 transition disabled:opacity-60 flex items-center justify-center gap-2"
-      >
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Join the Waitlist"}
-      </button>
-    </form>
+    <div className="space-y-3">
+      <form onSubmit={onSubmit} className="flex flex-col sm:flex-row gap-2">
+        <input
+          aria-label="Email address for the Android waitlist"
+          name="email"
+          autoComplete="email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@email.com"
+          className="min-w-0 flex-1 rounded-2xl bg-input border border-border px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-4xl bg-gradient-primary text-primary-foreground px-6 py-3 text-sm font-semibold shadow-glow hover:opacity-90 transition disabled:opacity-60 flex items-center justify-center gap-2"
+        >
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            "Join the Waitlist"
+          )}
+        </button>
+      </form>
+      <p className="text-xs leading-5 text-muted-foreground">
+        We use your email for beta invitations and product updates. You can
+        unsubscribe from emails or contact privacy@spiritarc.fit. Read the{" "}
+        <Link href="/privacy" className="underline underline-offset-4">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+    </div>
   );
 }

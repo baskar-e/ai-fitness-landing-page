@@ -1,34 +1,43 @@
-'use client'
-
-import { Brain, UtensilsCrossed, Flame, ScanLine, LineChart, Trophy } from "lucide-react";
-import Image from "next/image";
-// import poseImg from "@/assets/pose-correction.jpg";
+import {
+  Brain,
+  UtensilsCrossed,
+  Flame,
+  Gift,
+  LineChart,
+  Trophy,
+  Volume2,
+} from "lucide-react";
 
 const features = [
   {
     icon: Brain,
-    title: "AI Workout Plans",
-    desc: "Personalized routines based on your goals, fitness level, equipment, and schedule. Adapts daily as you progress.",
+    title: "Four-week workout programs",
+    desc: "Generate a program using your goals, fitness level, equipment, focus areas, and workout days. Continue through Weeks 2–4 and review past weeks.",
   },
   {
     icon: UtensilsCrossed,
-    title: "AI Meal Planning",
-    desc: "Smart meal suggestions tailored to weight loss, muscle gain, or maintenance — with macros that actually fit your life.",
+    title: "Food logging, your way",
+    desc: "Search foods and record meals with daily nutrition estimates. AI meal generation and meal replacement are unavailable in the open beta.",
   },
   {
     icon: Flame,
-    title: "Calorie Tracking",
-    desc: "Snap, log, done. Automatic calorie estimation and full macronutrient breakdown in seconds.",
+    title: "Food and macro tracking",
+    desc: "Choose serving sizes and log meals from local and Open Food Facts databases. Review daily calories, protein, carbs, and fat against your goals.",
+  },
+  {
+    icon: Gift,
+    title: "Two-sided referral rewards",
+    desc: "Share your invite code. When a referred friend completes a qualifying AI workout, both earn 20% off one monthly plan or 6 bonus days if already subscribed.",
   },
   {
     icon: LineChart,
-    title: "Progress Dashboard",
-    desc: "Weight, strength, and workout history visualized so you actually see the curve trending up.",
+    title: "Your progress in one place",
+    desc: "Review logged weight, completed workouts, active minutes, and workout history to see how your routine develops over time.",
   },
   {
     icon: Trophy,
-    title: "Streaks & Badges",
-    desc: "A gamified motivation system with milestones and rewards that make showing up addictive.",
+    title: "FitCoins, streaks & themes",
+    desc: "Earn FitCoins from completed workouts and weekly calorie goals, unlock achievements, and customize Dark or Light mode with Crimson, Emerald, Shadow, or Blaze accents.",
   },
 ];
 
@@ -37,59 +46,56 @@ export function Features() {
     <section id="features" className="py-24 relative">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-primary uppercase tracking-widest">The solution</p>
+          <p className="text-sm font-semibold text-primary uppercase tracking-widest">
+            Built around your routine
+          </p>
           <h2 className="mt-3 text-4xl md:text-5xl font-bold">
-            One AI coach. <span className="text-gradient-primary">Everything you need.</span>
+            Plan. Train.{" "}
+            <span className="text-gradient-primary">Keep showing up.</span>
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Built to adapt to every user — your training, your food, your form, your wins.
+            Workouts, food logs, and progress tracking in one Android app.
           </p>
         </div>
 
-        {/* Featured: AI Pose Correction */}
-        <div className="mt-14 rounded-3xl overflow-hidden bg-gradient-card border border-border grid lg:grid-cols-2">
-          <div className="p-10 md:p-12 flex flex-col justify-center">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-semibold">
-              <ScanLine className="h-3.5 w-3.5" /> Flagship feature
-            </div>
-            <h3 className="mt-4 text-3xl md:text-4xl font-bold">AI Pose Correction</h3>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              Point your camera. Get real-time form feedback on every rep — knee tracking,
-              spine alignment, depth, tempo. Reduce injuries and unlock results most lifters
-              never see.
+        <div className="mt-12 rounded-3xl bg-gradient-card border border-primary/35 p-5 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <Volume2 className="h-8 w-8 text-primary" aria-hidden="true" />
+            <h3 className="mt-4 text-2xl font-bold">
+              Follow your workout, set by set.
+            </h3>
+            <p className="mt-3 text-muted-foreground leading-relaxed">
+              Use exercise demonstrations, set tracking, rest timers with upcoming exercise previews, and optional voice cues during your session. Adjust voice rate, pitch, and volume in Sound settings.
             </p>
-            <ul className="mt-6 space-y-2 text-sm">
-              {["Camera-based exercise analysis", "Real-time posture corrections", "Injury risk alerts"].map((x) => (
-                <li key={x} className="flex items-center gap-2 text-foreground/90">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" /> {x}
-                </li>
-              ))}
-            </ul>
           </div>
-          <div className="relative min-h-80 lg:min-h-115">
-            <Image
-              src={'/pose-correction.png'}
-              alt="AI pose detection overlay analyzing squat form"
-              loading="lazy"
-              width={1024}
-              height={1024}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-card via-transparent to-transparent lg:from-card/80" />
-          </div>
+          <ul className="space-y-4 text-sm">
+            {[
+              "Programs shaped by your workout preferences",
+              "Week 2–4 continuations and previous-week review",
+              "Unlimited pre-start exercise replacements on Pro & Elite",
+              "Workout history and local session resume",
+            ].map((item) => (
+              <li key={item} className="flex gap-3 items-start">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-  
+
         <div className="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {features.map((f) => (
+          {features.map((feature) => (
             <div
-              key={f.title}
-              className="group rounded-2xl bg-gradient-card border border-border p-6 hover:border-primary/50 transition-all hover:-translate-y-1"
+              key={feature.title}
+              className="group rounded-3xl bg-gradient-card border border-border p-5 hover:border-primary/50 transition-all hover:-translate-y-1"
             >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-gradient-primary group-hover:text-primary-foreground transition-all">
-                <f.icon className="h-5 w-5" />
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <feature.icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 font-semibold text-lg">{f.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+              <h3 className="mt-4 font-semibold text-lg">{feature.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                {feature.desc}
+              </p>
             </div>
           ))}
         </div>

@@ -31,6 +31,10 @@ create table if not exists public.beta_feedback (
 
 create unique index if not exists beta_feedback_email_key
   on public.beta_feedback (lower(email));
+
+-- Access is through server routes with the service role key only.
+alter table public.waitlist_signups enable row level security;
+alter table public.beta_feedback enable row level security;
 ```
 
 If your tables already exist, run this migration:
@@ -60,7 +64,7 @@ Use MailerLite's personalization tag for that field inside the waitlist automati
 Create a MailerLite webhook for the `subscriber.unsubscribed` event and point it to:
 
 ```txt
-https://your-domain.com/api/mailerlite/webhook
+https://spiritarc.fit/api/mailerlite/webhook
 ```
 
 Copy the webhook `secret` from MailerLite into `.env.local`:

@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { getOptionalEnv, getRequiredEnv } from "@/lib/server-env";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { apiErrorResponse } from "@/lib/api-errors";
 
 type MailerLiteWebhookPayload = {
   email?: string;
@@ -13,6 +14,14 @@ type MailerLiteWebhookPayload = {
 };
 
 export async function POST(request: Request) {
+  try {
+    return await handleWebhook(request);
+  } catch (error) {
+    return apiErrorResponse(error);
+  }
+}
+
+async function handleWebhook(request: Request) {
   const payloadText = await request.text();
   const signature = request.headers.get("Signature") || request.headers.get("signature");
 
@@ -28,6 +37,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid webhook payload." }, { status: 400 });
   }
 
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return NextResponse.json({ error: "Invalid webhook payload." }, { status: 400 });
+  }
   const event = payload.event || payload.type;
 
   if (event !== "subscriber.unsubscribed") {
@@ -52,13 +64,14 @@ export async function POST(request: Request) {
   const error = waitlistError || feedbackError;
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    throw error;
   }
 
   return NextResponse.json({ ok: true });
 }
 
 function isValidSignature(payloadText: string, signature: string) {
+  if (!/^[a-f0-9]{64}$/i.test(signature)) return false;
   const secret = getRequiredEnv("MAILERLITE_WEBHOOK_SECRET");
   const expected = createHmac("sha256", secret).update(payloadText).digest("hex");
 

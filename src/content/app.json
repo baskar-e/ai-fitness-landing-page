@@ -1,0 +1,25 @@
+{
+  "name": "SpiritArc",
+  "platforms": [
+    "android"
+  ],
+  "supportEmail": "support@spiritarc.fit",
+  "privacyEmail": "privacy@spiritarc.fit",
+  "allowances": {
+    "free": {
+      "program": 1,
+      "meal_plan": 0,
+      "coach": 0
+    },
+    "pro": {
+      "program": 4,
+      "meal_plan": 4,
+      "coach": 60
+    },
+    "elite": {
+      "program": 8,
+      "meal_plan": 12,
+      "coach": 300
+    }
+  }
+}

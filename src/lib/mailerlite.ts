@@ -10,6 +10,7 @@ export async function syncMailerLiteSubscriber({ email, groupId, fields }: Maile
   const groups = groupId ? [groupId] : undefined;
   const response = await fetch("https://connect.mailerlite.com/api/subscribers", {
     method: "POST",
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${getRequiredEnv("MAILERLITE_API_KEY")}`,
       "Content-Type": "application/json",

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getMailerLiteGroupId, syncMailerLiteSubscriber } from "@/lib/mailerlite";
-import { getOptionalEnv } from "@/lib/server-env";
+import { getOptionalEnv, getRequiredEnv } from "@/lib/server-env";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { apiErrorResponse } from "@/lib/api-errors";
 
 type WaitlistPayload = {
   email?: string;
@@ -14,6 +15,9 @@ type WaitlistPayload = {
 export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as WaitlistPayload;
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return NextResponse.json({ error: "Invalid signup payload." }, { status: 400 });
+    }
     const email = normalizeEmail(payload.email);
 
     if (!email) {
@@ -21,8 +25,9 @@ export async function POST(request: Request) {
     }
 
     const supabase = createSupabaseServerClient();
+    getRequiredEnv("MAILERLITE_API_KEY");
     const table = getOptionalEnv("SUPABASE_WAITLIST_TABLE", "waitlist_signups");
-    const source = payload.source || "waitlist";
+    const source = cleanNullableText(payload.source) || "waitlist";
 
     const { data: existing, error: existingError } = await supabase
       .from(table)
@@ -31,10 +36,16 @@ export async function POST(request: Request) {
       .maybeSingle<{ id: number }>();
 
     if (existingError) {
-      return NextResponse.json({ error: existingError.message }, { status: 500 });
+      throw existingError;
     }
 
     if (existing) {
+      // The previous request may have saved the row before MailerLite failed.
+      await syncMailerLiteSubscriber({
+        email,
+        groupId: getMailerLiteGroupId("MAILERLITE_WAITLIST_GROUP_ID"),
+        fields: { waitlist_position: existing.id },
+      });
       return NextResponse.json({
         ok: true,
         alreadyJoined: true,
@@ -55,7 +66,7 @@ export async function POST(request: Request) {
       .single<{ id: number }>();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      throw error;
     }
 
     await syncMailerLiteSubscriber({
@@ -68,10 +79,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Something went wrong." },
-      { status: 500 }
-    );
+    return apiErrorResponse(error);
   }
 }
 
@@ -81,7 +89,7 @@ function normalizeEmail(email: unknown) {
   }
 
   const normalized = email.trim().toLowerCase();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? normalized : "";
+  return normalized.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? normalized : "";
 }
 
 function cleanNullableText(value: unknown) {
@@ -89,6 +97,6 @@ function cleanNullableText(value: unknown) {
     return null;
   }
 
-  const normalized = value.trim();
+  const normalized = value.trim().slice(0, 500);
   return normalized ? normalized : null;
 }

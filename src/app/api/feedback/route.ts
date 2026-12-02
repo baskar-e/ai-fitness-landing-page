@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getMailerLiteGroupId, syncMailerLiteSubscriber } from "@/lib/mailerlite";
-import { getOptionalEnv } from "@/lib/server-env";
+import { getOptionalEnv, getRequiredEnv } from "@/lib/server-env";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { apiErrorResponse } from "@/lib/api-errors";
 
 type FeedbackPayload = {
   email?: string;
@@ -17,6 +18,9 @@ type FeedbackPayload = {
 export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as FeedbackPayload;
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      return NextResponse.json({ error: "Invalid feedback payload." }, { status: 400 });
+    }
     const email = normalizeEmail(payload.email);
 
     if (!email) {
@@ -24,6 +28,7 @@ export async function POST(request: Request) {
     }
 
     const supabase = createSupabaseServerClient();
+    getRequiredEnv("MAILERLITE_API_KEY");
     const table = getOptionalEnv("SUPABASE_FEEDBACK_TABLE", "beta_feedback");
 
     const { data: existing, error: existingError } = await supabase
@@ -33,10 +38,14 @@ export async function POST(request: Request) {
       .maybeSingle<{ id: number }>();
 
     if (existingError) {
-      return NextResponse.json({ error: existingError.message }, { status: 500 });
+      throw existingError;
     }
 
     if (existing) {
+      await syncMailerLiteSubscriber({
+        email,
+        groupId: getMailerLiteGroupId("MAILERLITE_FEEDBACK_GROUP_ID"),
+      });
       return NextResponse.json({
         ok: true,
         alreadyJoined: true,
@@ -56,7 +65,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      throw error;
     }
 
     await syncMailerLiteSubscriber({
@@ -66,10 +75,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Something went wrong." },
-      { status: 500 }
-    );
+    return apiErrorResponse(error);
   }
 }
 
@@ -79,11 +85,11 @@ function normalizeEmail(email: unknown) {
   }
 
   const normalized = email.trim().toLowerCase();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? normalized : "";
+  return normalized.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? normalized : "";
 }
 
 function cleanText(value: unknown) {
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string" ? value.trim().slice(0, 2000) : "";
 }
 
 function cleanNullableText(value: unknown) {
@@ -91,6 +97,6 @@ function cleanNullableText(value: unknown) {
     return null;
   }
 
-  const normalized = value.trim();
+  const normalized = value.trim().slice(0, 500);
   return normalized ? normalized : null;
 }

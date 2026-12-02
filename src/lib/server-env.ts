@@ -4,11 +4,13 @@ export type RequiredEnvKey =
   | "MAILERLITE_API_KEY"
   | "MAILERLITE_WEBHOOK_SECRET";
 
+export class MissingEnvironmentError extends Error {}
+
 export function getRequiredEnv(key: RequiredEnvKey) {
   const value = process.env[key];
 
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${key}`);
+  if (!value?.trim()) {
+    throw new MissingEnvironmentError(`Missing required environment variable: ${key}`);
   }
 
   return value;
