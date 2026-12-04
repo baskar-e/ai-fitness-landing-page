@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://spiritarc.fit"),
   title: "SpiritArc — AI Workouts, Nutrition & Progress",
   description:
-    "Personalized AI workout programs, food and macro tracking, and progress on Android. Free starter tier, monthly Pro and Elite plans on Google Play, and referral rewards. Open beta for adults 18+.",
+    "Personalized AI workout programs, food and macro tracking, and progress on Android. Free starter tier, monthly Pro and Elite plans on Google Play, and referral rewards. Beta for adults 18+.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "SpiritArc — AI Workouts, Nutrition & Progress",
     description:
-      "AI workout programs, food tracking, progress, and monthly Pro/Elite plans on Android. Open beta for adults aged 18+ in India.",
+      "AI workout programs, food tracking, progress, and monthly Pro/Elite plans on Android. Beta for adults aged 18+ in India.",
     type: "website",
     siteName: "SpiritArc",
     url: "https://spiritarc.fit",

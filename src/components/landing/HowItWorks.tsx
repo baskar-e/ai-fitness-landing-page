@@ -17,7 +17,7 @@ const steps = [
   {
     n: "04",
     title: "Log what you eat",
-    desc: "Choose foods and serving sizes to track calories and macros. AI meal generation is unavailable in the open beta.",
+    desc: "Choose foods and serving sizes to track calories and macros. AI meal generation is unavailable in this beta.",
   },
   {
     n: "05",

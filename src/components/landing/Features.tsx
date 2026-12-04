@@ -17,7 +17,7 @@ const features = [
   {
     icon: UtensilsCrossed,
     title: "Food logging, your way",
-    desc: "Search foods and record meals with daily nutrition estimates. AI meal generation and meal replacement are unavailable in the open beta.",
+    desc: "Search foods and record meals with daily nutrition estimates. AI meal generation and meal replacement are unavailable in this beta.",
   },
   {
     icon: Flame,

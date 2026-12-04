@@ -18,4 +18,4 @@ npm run dev
 
 The public forms use server-side Supabase and MailerLite configuration; see [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Never put service-role or mailing API secrets in browser-exposed environment variables. Rendering the landing page and legal routes does not require provider credentials.
 
-`/terms`, `/privacy`, and `/delete-account` render the published `beta-2026-12-02-v1` legal content synchronized from the app repository.
+`/terms`, `/privacy`, and `/delete-account` render the published `beta-2026-12-04-v1` legal content synchronized from the app repository.

@@ -8,7 +8,7 @@ const questions = [
   },
   {
     question: "What can I do on Free?",
-    answer: `Sign in to create ${app.allowances.free.program} new four-week AI workout program per calendar month, with week 2–4 continuations included. You can also log food, track weight and workout history, build streaks, and earn FitCoins. Free includes ads. AI meal generation and AI Coach chat are unavailable in the open beta.`,
+    answer: `Sign in to create ${app.allowances.free.program} new four-week AI workout program per calendar month, with week 2–4 continuations included. You can also log food, track weight and workout history, build streaks, and earn FitCoins. Free includes ads. AI meal generation and AI Coach chat are unavailable in this beta.`,
   },
   {
     question: "Does SpiritArc check my exercise form?",
@@ -17,7 +17,7 @@ const questions = [
   },
   {
     question: "How do Pro, Elite, and billing work?",
-    answer: `Pro (${app.allowances.pro.program} new four-week workout programs/month, ₹199/month) and Elite (${app.allowances.elite.program} new four-week workout programs/month, ₹499/month) include mid-week program swaps, weekly AI adaptation, unlimited pre-workout exercise replacements, and an ad-free experience. Subscriptions are billed and auto-renew monthly through Google Play; cancel anytime in Google Play. Uninstalling the app or deleting your SpiritArc account does not cancel a subscription. Founder offers are disabled in the open beta.`,
+    answer: `Pro (${app.allowances.pro.program} new four-week workout programs/month, ₹199/month) and Elite (${app.allowances.elite.program} new four-week workout programs/month, ₹499/month) include mid-week program swaps, weekly AI adaptation, unlimited pre-workout exercise replacements, and an ad-free experience. Subscriptions are billed and auto-renew monthly through Google Play; cancel anytime in Google Play. Uninstalling the app or deleting your SpiritArc account does not cancel a subscription. Founder offers are disabled in this beta.`,
   },
   {
     question: "How do referral rewards work?",

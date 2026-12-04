@@ -12,7 +12,7 @@ export function FinalCTA() {
               <span className="text-gradient-primary">with SpiritArc.</span>
             </h2>
             <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-              Join the Android open beta waitlist for product updates and possible invitations. For adults aged 18 and over in India; invitations and promotional discounts are not guaranteed by waitlist signup alone.
+              Join the Android beta waitlist for product updates and possible invitations. For adults aged 18 and over in India; invitations and promotional discounts are not guaranteed by waitlist signup alone.
             </p>
             <div className="mt-8 max-w-md mx-auto">
               <WaitlistForm />

@@ -68,7 +68,7 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-sm font-semibold text-primary uppercase tracking-widest">
-            Plans & Open Beta
+            Beta Plans & Pricing
           </p>
           <h2 className="mt-3 text-4xl font-bold md:text-5xl">
             Build your routine.
@@ -160,7 +160,7 @@ export function Pricing() {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          India monthly pricing shown for reference; Google Play displays the final checkout price and taxes before payment. Subscriptions auto-renew monthly in Google Play until cancelled. Pro Founder offers, AI meal plans, individual-meal replacement, AI Coach chat, and camera form correction remain unavailable in the open beta. Joining the website waitlist does not activate app access or start a subscription.
+          India monthly pricing shown for reference; Google Play displays the final checkout price and taxes before payment. Subscriptions auto-renew monthly in Google Play until cancelled. Pro Founder offers, AI meal plans, individual-meal replacement, AI Coach chat, and camera form correction remain unavailable in this beta. Joining the website waitlist does not activate app access or start a subscription.
         </p>
       </div>
     </section>

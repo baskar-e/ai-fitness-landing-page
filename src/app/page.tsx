@@ -18,7 +18,7 @@ const jsonLd = {
   applicationCategory: "HealthApplication",
   operatingSystem: "Android",
   description:
-    "AI workout programs, food and macro tracking, and progress on Android. Free starter tier plus monthly Pro and Elite plans and referral rewards. Open beta for adults aged 18+ in India.",
+    "AI workout programs, food and macro tracking, and progress on Android. Free starter tier plus monthly Pro and Elite plans and referral rewards. Beta for adults aged 18+ in India.",
 };
 
 export default function Home() {
